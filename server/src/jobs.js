@@ -78,6 +78,12 @@ async function startMemoryJob(collectionId, options) {
 async function startMemoryEvaluationJob(payload) {
   const job = { id: randomUUID(), status: "queued", progress: 0, step: "Queued", error: null };
   memoryJobs.set(job.id, job);
+  if (process.env.VERCEL) {
+    job.status = "processing";
+    try { job.result = await runEvaluation(payload, (step, progress) => Object.assign(job, { step, progress })); Object.assign(job, { status: "completed", progress: 100, step: "Done" }); }
+    catch (error) { Object.assign(job, { status: "failed", error }); }
+    return job;
+  }
   setImmediate(async () => {
     job.status = "processing";
     try {
@@ -95,6 +101,13 @@ async function startMemoryGraphRebuildJob(collectionId) {
   if (active && ["queued", "processing"].includes(active.status)) return active;
   const job = { id: randomUUID(), collectionId, status: "queued", progress: 0, step: "Queued", error: null };
   memoryJobs.set(job.id, job); memoryActiveGraphJobs.set(collectionId, job.id);
+  if (process.env.VERCEL) {
+    job.status = "processing";
+    try { job.result = await rebuildGraph(collectionId, (step, progress) => Object.assign(job, { step, progress })); Object.assign(job, { status: "completed", progress: 100, step: "Done" }); }
+    catch (error) { Object.assign(job, { status: "failed", error }); }
+    finally { memoryActiveGraphJobs.delete(collectionId); }
+    return job;
+  }
   setImmediate(async () => {
     job.status = "processing";
     try {
