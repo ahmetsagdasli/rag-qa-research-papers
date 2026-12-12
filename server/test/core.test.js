@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+process.env.OPENAI_API_KEY = "offline-test-placeholder";
 const { chunkText } = require("../src/ingest");
 const { cosineSim, topKScored } = require("../src/utils");
 const { rankBm25, reciprocalRankFusion } = require("../src/bm25");
