@@ -25,20 +25,6 @@ A production-oriented Retrieval-Augmented Generation (RAG) app for asking questi
 
 ---
 
-## Screenshots
-
-> Add your own images under `docs/screenshots/` and they'll render here.
-
-| Folders & upload | Ask with cited sources |
-|---|---|
-| ![Folders and upload](docs/screenshots/folders.png) | ![Question and answer](docs/screenshots/answer.png) |
-
-| Search scope selector | Saved answers |
-|---|---|
-| ![Search scope](docs/screenshots/scope.png) | ![Saved answers](docs/screenshots/saved.png) |
-
----
-
 ## Quick Start
 
 ### Prerequisites
